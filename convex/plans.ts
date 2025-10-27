@@ -5,27 +5,29 @@ export const createPlan = mutation({
   args: {
     userId: v.string(),
     name: v.string(),
-    workoutPlan: v.object({
+    carePlan: v.object({
       schedule: v.array(v.string()),
-      exercises: v.array(
+      activities: v.array(
         v.object({
           day: v.string(),
           routines: v.array(
             v.object({
               name: v.string(),
-              sets: v.number(),
-              reps: v.number(),
+              duration: v.optional(v.string()),
+              description: v.optional(v.string()),
+              exercises: v.optional(v.array(v.string())),
+              category: v.string(),
             })
           ),
         })
       ),
     }),
-    dietPlan: v.object({
-      dailyCalories: v.number(),
-      meals: v.array(
+    supportPlan: v.object({
+      dailyGoals: v.number(),
+      strategies: v.array(
         v.object({
           name: v.string(),
-          foods: v.array(v.string()),
+          techniques: v.array(v.string()),
         })
       ),
     }),

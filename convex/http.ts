@@ -119,6 +119,33 @@ function validateDietPlan(plan: any) {
   return validatedPlan;
 }
 
+// transform workout plan to care plan format
+function transformToCarePlan(workoutPlan: any) {
+  return {
+    schedule: workoutPlan.schedule,
+    activities: workoutPlan.exercises.map((exercise: any) => ({
+      day: exercise.day,
+      routines: exercise.routines.map((routine: any) => ({
+        name: routine.name,
+        category: "exercise",
+        exercises: [routine.name], // convert to array format
+        description: `${routine.sets} sets of ${routine.reps} reps`,
+      })),
+    })),
+  };
+}
+
+// transform diet plan to support plan format
+function transformToSupportPlan(dietPlan: any) {
+  return {
+    dailyGoals: dietPlan.dailyCalories,
+    strategies: dietPlan.meals.map((meal: any) => ({
+      name: meal.name,
+      techniques: meal.foods,
+    })),
+  };
+}
+
 http.route({
   path: "/vapi/generate-program",
   method: "POST",
@@ -243,12 +270,16 @@ http.route({
       let dietPlan = JSON.parse(dietPlanText);
       dietPlan = validateDietPlan(dietPlan);
 
+      // Transform to schema format
+      const carePlan = transformToCarePlan(workoutPlan);
+      const supportPlan = transformToSupportPlan(dietPlan);
+
       // save to our DB: CONVEX
       const planId = await ctx.runMutation(api.plans.createPlan, {
         userId: user_id,
-        dietPlan,
+        carePlan,
+        supportPlan,
         isActive: true,
-        workoutPlan,
         name: `${fitness_goal} Plan - ${new Date().toLocaleDateString()}`,
       });
 

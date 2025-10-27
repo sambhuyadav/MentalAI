@@ -1,115 +1,112 @@
-import TerminalOverlay from "@/components/TerminalOverlay";
 import { Button } from "@/components/ui/button";
 import UserPrograms from "@/components/UserPrograms";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 const HomePage = () => {
   return (
     <div className="flex flex-col min-h-screen text-foreground overflow-hidden">
-      <section className="relative z-10 py-24 flex-grow">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
-            {/* CORNER DECARATION */}
-            <div className="absolute -top-10 left-0 w-40 h-40 border-l-2 border-t-2" />
+      {/* Hero Section */}
+      <section className="relative py-20 md:py-32 flex-grow">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="space-y-8 animate-fadeIn">
+              <div className="inline-block px-4 py-2 bg-purple-50 border border-purple-200 rounded-full">
+                <span className="text-sm font-semibold text-primary">AI Mental Health Companion</span>
+              </div>
 
-            {/* LEFT SIDE CONTENT */}
-            <div className="lg:col-span-7 space-y-8 relative">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-                <div>
-                  <span className="text-foreground">Transform</span>
+                <div className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                  Transform Your Mind
                 </div>
-                <div>
-                  <span className="text-primary">Your Body</span>
-                </div>
-                <div className="pt-2">
-                  <span className="text-foreground">With Advanced</span>
-                </div>
-                <div className="pt-2">
-                  <span className="text-foreground">AI</span>
-                  <span className="text-primary"> Technology</span>
+                <div className="pt-2 bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
+                  With Compassionate AI
                 </div>
               </h1>
 
-              {/* SEPERATOR LINE */}
-              <div className="h-px w-full bg-gradient-to-r from-primary via-secondary to-primary opacity-50"></div>
-
-              <p className="text-xl text-muted-foreground w-2/3">
-                Talk to our AI assistant and get personalized diet plans and workout routines
-                designed just for you
+              <p className="text-xl text-gray-600 max-w-xl">
+                Get personalized mental health care plans and emotional support strategies tailored to your needs, challenges, and goals through an empathetic AI conversation.
               </p>
 
-              {/* STATS */}
-              <div className="flex items-center gap-10 py-6 font-mono">
-                <div className="flex flex-col">
-                  <div className="text-2xl text-primary">500+</div>
-                  <div className="text-xs uppercase tracking-wider">ACTIVE USERS</div>
-                </div>
-                <div className="h-12 w-px bg-gradient-to-b from-transparent via-border to-transparent"></div>
-                <div className="flex flex-col">
-                  <div className="text-2xl text-primary">3min</div>
-                  <div className="text-xs uppercase tracking-wider">GENERATION</div>
-                </div>
-                <div className="h-12 w-px bg-gradient-to-b from-transparent via-border to-transparent"></div>
-                <div className="flex flex-col">
-                  <div className="text-2xl text-primary">100%</div>
-                  <div className="text-xs uppercase tracking-wider">PERSONALIZED</div>
-                </div>
+              {/* Features */}
+              <div className="flex flex-wrap gap-4">
+                {[
+                  "Personalized Care Plans",
+                  "Emotional Support Strategies",
+                  "Progress Tracking",
+                ].map((feature, index) => (
+                  <div key={index} className="flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm border border-gray-200">
+                    <CheckCircle2 className="w-5 h-5 text-primary" />
+                    <span className="text-sm font-medium text-gray-700">{feature}</span>
+                  </div>
+                ))}
               </div>
 
-              {/* BUTTON */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-6">
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Button
                   size="lg"
                   asChild
-                  className="overflow-hidden bg-primary text-primary-foreground px-8 py-6 text-lg font-medium"
+                  className="bg-gradient-to-r from-primary to-purple-600 text-white hover:shadow-xl hover:scale-105 transition-all px-8 py-6 text-lg font-semibold"
                 >
-                  <Link href={"/generate-program"} className="flex items-center font-mono">
-                    Build Your Program
+                  <Link href={"/generate-program"} className="flex items-center">
+                    Start Your Journey
                     <ArrowRightIcon className="ml-2 size-5" />
                   </Link>
                 </Button>
               </div>
+
+              {/* Stats */}
+              <div className="flex items-center gap-8 pt-8 border-t border-gray-200">
+                <div className="flex flex-col">
+                  <div className="text-3xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">500+</div>
+                  <div className="text-sm text-gray-600">Active Users</div>
+                </div>
+                <div className="h-12 w-px bg-gray-200"></div>
+                <div className="flex flex-col">
+                  <div className="text-3xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">3min</div>
+                  <div className="text-sm text-gray-600">Generation Time</div>
+                </div>
+                <div className="h-12 w-px bg-gray-200"></div>
+                <div className="flex flex-col">
+                  <div className="text-3xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">100%</div>
+                  <div className="text-sm text-gray-600">Personalized</div>
+                </div>
+              </div>
             </div>
 
-            {/* RIGHT SIDE CONTENT */}
-            <div className="lg:col-span-5 relative">
-              {/* CORNER PIECES */}
-              <div className="absolute -inset-4 pointer-events-none">
-                <div className="absolute top-0 left-0 w-16 h-16 border-l-2 border-t-2 border-border" />
-                <div className="absolute top-0 right-0 w-16 h-16 border-r-2 border-t-2 border-border" />
-                <div className="absolute bottom-0 left-0 w-16 h-16 border-l-2 border-b-2 border-border" />
-                <div className="absolute bottom-0 right-0 w-16 h-16 border-r-2 border-b-2 border-border" />
-              </div>
-
-              {/* IMAGE CONTANINER */}
+            {/* Right Content - Image */}
+            <div className="relative lg:ml-8">
               <div className="relative aspect-square max-w-lg mx-auto">
-                <div className="relative overflow-hidden rounded-lg bg-cyber-black">
+                {/* Decorative gradient circles */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-purple-500/20 to-transparent rounded-full blur-3xl"></div>
+                <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-400/20 to-transparent rounded-full blur-3xl"></div>
+                
+                {/* Image container */}
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
                   <img
                     src="/hero-ai3.png"
-                    alt="AI Fitness Coach"
-                    className="size-full object-cover object-center"
+                    alt="AI Mental Health Companion"
+                    className="w-full h-full object-cover"
                   />
-
-                  {/* SCAN LINE */}
-                  <div className="absolute inset-0 bg-[linear-gradient(transparent_0%,transparent_calc(50%-1px),var(--cyber-glow-primary)_50%,transparent_calc(50%+1px),transparent_100%)] bg-[length:100%_8px] animate-scanline pointer-events-none" />
-
-                  {/* DECORATIONS ON TOP THE IMAGE */}
-                  <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute top-1/3 left-1/3 w-1/3 h-1/3 border border-primary/40 rounded-full" />
-
-                    {/* Targeting lines */}
-                    <div className="absolute top-1/2 left-0 w-1/4 h-px bg-primary/50" />
-                    <div className="absolute top-1/2 right-0 w-1/4 h-px bg-primary/50" />
-                    <div className="absolute top-0 left-1/2 h-1/4 w-px bg-primary/50" />
-                    <div className="absolute bottom-0 left-1/2 h-1/4 w-px bg-primary/50" />
+                  
+                  {/* Overlay gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent"></div>
+                  
+                  {/* Floating badge */}
+                  <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg animate-float">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-gradient-to-br from-primary to-purple-600 rounded-lg">
+                        <CheckCircle2 className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-900">Care Plan Ready</div>
+                        <div className="text-xs text-gray-600">Tailored to your needs</div>
+                      </div>
+                    </div>
                   </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                 </div>
-
-                {/* TERMINAL OVERLAY */}
-                <TerminalOverlay />
               </div>
             </div>
           </div>
